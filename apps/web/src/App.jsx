@@ -1,10 +1,12 @@
-import Signup from './pages/Signup'
+import Login from './pages/Login'
 import './App.css'
 
 function App() {
   // TODO: Integrate with React Router for page navigation
   return (
-    <Signup />
+    <>
+      <Login />
+    </>
   )
 }
 
