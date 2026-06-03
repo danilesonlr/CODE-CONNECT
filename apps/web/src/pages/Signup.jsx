@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './Signup.css'
 
 // Image constants from Figma
@@ -14,6 +15,7 @@ const imgVector = "https://www.figma.com/api/mcp/asset/b8054b56-c197-43f4-ae8e-7
 const imgGroup2083 = "https://www.figma.com/api/mcp/asset/39846b6b-fd2e-487d-98dc-9c4aa2e0656e"
 
 export default function Signup() {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -171,10 +173,14 @@ export default function Signup() {
           {/* Login link */}
           <div className="login-link">
             <p className="login-text">Já tem conta?</p>
-            <a href="/login" className="login-anchor">
+            <button
+              type="button"
+              onClick={() => navigate('/login')}
+              className="login-anchor"
+            >
               <span>Faça seu login!</span>
               <span className="login-icon">login</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>
