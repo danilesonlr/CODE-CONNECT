@@ -48,7 +48,12 @@
 - Keep component tests focused on user-facing behavior rather than implementation details.
 
 ## Backend conventions
-- Follow RESTful API principles for `apps/api`:
+- Follow the **NestJS module/controller/service pattern** for `apps/api`:
+  - **Modules**: Create feature-based modules (e.g., `users.module.ts`, `products.module.ts`)
+  - **Controllers**: Handle HTTP requests and delegate to services
+  - **Services**: Contain all business logic and data operations
+  - Example structure: `feature/feature.module.ts`, `feature/feature.controller.ts`, `feature/feature.service.ts`
+- Follow RESTful API principles:
   - Design resources with clear nouns and use standard HTTP verbs (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`).
   - Return appropriate status codes and consistent JSON response shapes.
   - Keep controllers thin and place business logic in services.
